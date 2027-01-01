@@ -240,43 +240,63 @@ const TXT_PIR = "Pirâmide: a cada série, menos repetições e mais carga. 1ª:
 const EX_CORE = {n:"Dead bug (inseto morto)", g:"Abdome", s:"2x 8-10 (cada lado)", d:60, t:"Deitada de costas no colchonete, braços esticados para o teto e joelhos dobrados a 90°, acima do quadril. Estenda devagar o braço direito para trás e a perna esquerda para a frente, sem encostar no chão, e volte. Depois troque: braço esquerdo e perna direita.", dica:"Lombar sempre encostada no colchonete. Se ficar difícil, estique só as pernas e deixe os braços parados."};
 const TXT_ABD = "Use o menor impulso possível com os braços, sem passar da linha da orelha. Faça força de verdade com o abdômen.";
 
+// Plano atualizado em jan/2027: foco em costas e braços, sem esquecer pernas. Só aparelhos e polia.
+const DICA_BRACO = "Cotovelos colados ao lado do corpo o tempo todo. Só o antebraço se mexe, sem balançar o tronco.";
 const TREINOS = {
-  A:{nome:"Treino A", foco:"Glúteos, posterior e panturrilha", ex:[
+  A:{nome:"Treino A", foco:"Costas e bíceps", ex:[
+    {n:"Abdominal Supra no Solo", g:"Abdome", s:"2x 08-15", d:60, t:TXT_ABD},
+    {n:"Puxada Aberta na Polia", g:"Dorsal", s:"1x 12 + 3x 10-12", d:60, t:TXT_AQ(10,12), dica:"Pegada mais aberta que os ombros. Puxe a barra até a altura do peito, peito aberto, sem jogar o corpo para trás."},
+    {n:"Remada Baixa com Triângulo", g:"Dorsal", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Coluna reta. Puxe o triângulo até a barriga, juntando as escápulas."},
+    {n:"Remada Articulada na Máquina", g:"Dorsal", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Peito apoiado no encosto. Se a máquina estiver ocupada, faça a remada sentada na polia com pegada aberta."},
+    {n:"Pulldown na Polia com Corda", g:"Dorsal", s:"3x 12-15", d:60, t:TXT_FAIXA(12,15), dica:"Em pé, de frente para a polia alta. Braços quase esticados: leve a corda até as coxas sentindo as costas, e volte devagar."},
+    {n:"Rosca Direta na Polia", g:"Bíceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:DICA_BRACO},
+    {n:"Rosca Martelo na Polia com Corda", g:"Bíceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Palmas viradas uma para a outra, como quem segura um martelo. "+DICA_BRACO}
+  ]},
+  B:{nome:"Treino B", foco:"Braços e ombros", ex:[
     EX_CORE,
-    {n:"Cadeira Flexora", g:"Isquiotibiais", s:"1x 12 + 3x 08-10", d:60, t:TXT_AQ(8,10), dica:"Se a mesa flexora estiver ocupada, pode fazer na cadeira flexora."},
-    {n:"Agachamento Sumô", g:"Glúteos", s:"4x 12/10/08/06", d:60, t:TXT_PIR, tec:"PIRÂMIDE"},
-    {n:"Elevação pélvica máquina", g:"Glúteos", s:"3x 08-10", d:60, t:TXT_FAIXA(8,10), dica:"Se a academia não tiver a máquina, faça livre no banco com a barra."},
+    {n:"Rosca Scott na Máquina", g:"Bíceps", s:"1x 12 + 3x 10-12", d:60, t:TXT_AQ(10,12), dica:"Braços bem apoiados no banco. Desça até quase esticar, sem travar o cotovelo."},
+    {n:"Tríceps na Polia com Barra", g:"Tríceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:DICA_BRACO+" Empurre a barra até esticar os braços."},
+    {n:"Rosca Direta na Polia", g:"Bíceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:DICA_BRACO},
+    {n:"Tríceps na Polia com Corda", g:"Tríceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"No final, abra um pouco a corda para os lados. "+DICA_BRACO},
+    {n:"Desenvolvimento na Máquina", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Costas coladas no encosto. Empurre para cima sem travar os cotovelos."},
+    {n:"Elevação Frontal na Polia com Corda", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)}
+  ]},
+  C:{nome:"Treino C", foco:"Pernas completas", ex:[
+    EX_CORE,
+    {n:"Cadeira Extensora", g:"Quadríceps", s:"1x 12 + 3x 08-10", d:60, t:TXT_AQ(8,10)},
+    {n:"Leg Press 45°", g:"Quadríceps", s:"4x 12/10/08/06", d:60, t:TXT_PIR, tec:"PIRÂMIDE"},
+    {n:"Cadeira Flexora", g:"Isquiotibiais", s:"3x 08-10", d:60, t:TXT_FAIXA(8,10), dica:"Se a mesa flexora estiver ocupada, pode fazer na cadeira flexora."},
+    {n:"Elevação pélvica máquina", g:"Glúteos", s:"3x 08-10", d:60, t:TXT_FAIXA(8,10)},
     {n:"Cadeira Abdutora tronco inclinado", g:"Glúteos", s:"3x 08-10", d:60, t:TXT_FAIXA(8,10)},
     {n:"Panturrilha Sentado", g:"Panturrilha", s:"3x 15-20", d:60, t:TXT_FAIXA(15,20)}
   ]},
-  B:{nome:"Treino B", foco:"Costas e ombros", ex:[
+  D:{nome:"Treino D", foco:"Costas, tríceps e posterior", ex:[
     {n:"Abdominal Supra no Solo", g:"Abdome", s:"2x 08-15", d:60, t:TXT_ABD},
     {n:"Puxada com Triângulo", g:"Dorsal", s:"1x 12 + 3x 10-12", d:60, t:TXT_AQ(10,12)},
     {n:"Remada Alta na Polia com Triângulo", g:"Dorsal", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Pode fazer sentada no banco, caixote ou step."},
-    {n:"Remada Baixa com Triângulo", g:"Dorsal", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)},
-    {n:"Elevação Lateral Sentada", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)},
-    {n:"Elevação Frontal na Polia com Corda", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)},
-    {n:"Remada Alta na Polia Alta", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Mantenha as escápulas coladas uma na outra o tempo todo!"}
-  ]},
-  C:{nome:"Treino C", foco:"Quadríceps, glúteos e panturrilha", ex:[
-    EX_CORE,
-    {n:"Cadeira Extensora", g:"Quadríceps", s:"1x 12 + 3x 08-10", d:60, t:TXT_AQ(8,10)},
-    {n:"Sentar e levantar do banco", g:"Quadríceps", s:"3x 10-12", d:60, t:"Fique de frente para o espaldar, segurando nele, com um banco firme logo atrás de você. Desça devagar, empurrando o quadril para trás, até encostar no banco; depois suba empurrando o chão com os calcanhares. Se precisar, sente por completo, respire e levante. Comece sem carga.", dica:"Quanto mais alto o banco, mais fácil. Joelhos apontando para o mesmo lado dos pés."},
-    {n:"Leg Press 45°", g:"Quadríceps", s:"4x 12/10/08/06", d:60, t:TXT_PIR, tec:"PIRÂMIDE"},
-    {n:"Cadeira Flexora", g:"Isquiotibiais", s:"3x 08-10", d:60, t:TXT_FAIXA(8,10)},
-    {n:"Cadeira Abdutora tronco inclinado", g:"Glúteos", s:"3x 08-10", d:60, t:TXT_FAIXA(8,10)},
-    {n:"Panturrilha no Leg Press Horizontal", g:"Panturrilha", s:"3x 08-10", d:60, t:TXT_FAIXA(15,20)}
-  ]},
-  D:{nome:"Treino D", foco:"Costas e ombros", ex:[
-    {n:"Abdominal Supra no Solo", g:"Abdome", s:"2x 08-15", d:60, t:TXT_ABD},
-    {n:"Puxada com Triângulo", g:"Dorsal", s:"1x 12 + 3x 10-12", d:60, t:TXT_AQ(10,12)},
-    {n:"Remada Alta na Polia com Triângulo", g:"Dorsal", s:"4x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Pode fazer sentada no banco, caixote ou step."},
-    {n:"Remada Baixa com Triângulo", g:"Dorsal", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)},
-    {n:"Elevação Lateral Inclinado", g:"Deltoide", s:"3x 10-12 (cada braço)", d:60, t:TXT_FAIXA(10,12)},
-    {n:"Desenvolvimento com Halter", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)},
-    {n:"Crucifixo inverso na máquina", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Mantenha as escápulas coladas uma na outra o tempo todo!"}
+    {n:"Crucifixo inverso na máquina", g:"Deltoide", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"Mantenha as escápulas coladas uma na outra o tempo todo!"},
+    {n:"Tríceps Francês na Polia com Corda", g:"Tríceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:"De costas para a polia, corda atrás da cabeça. Estique os braços para cima e à frente, cotovelos apontando para a frente."},
+    {n:"Tríceps na Polia com Barra", g:"Tríceps", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12), dica:DICA_BRACO+" Empurre a barra até esticar os braços."},
+    {n:"Cadeira Flexora", g:"Isquiotibiais", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)},
+    {n:"Elevação pélvica máquina", g:"Glúteos", s:"3x 10-12", d:60, t:TXT_FAIXA(10,12)}
   ]}
 };
+// Cargas passam a ser guardadas pelo nome do exercício (antes era pela posição no treino).
+// Converte uma única vez as cargas do plano antigo, sem apagar nada.
+(function(){
+  try{
+    if(localStorage.getItem("cargasV2")) return;
+    const ANT = {
+      A:["Dead bug (inseto morto)","Cadeira Flexora","Agachamento Sumô","Elevação pélvica máquina","Cadeira Abdutora tronco inclinado","Panturrilha Sentado"],
+      B:["Abdominal Supra no Solo","Puxada com Triângulo","Remada Alta na Polia com Triângulo","Remada Baixa com Triângulo","Elevação Lateral Sentada","Elevação Frontal na Polia com Corda","Remada Alta na Polia Alta"],
+      C:["Dead bug (inseto morto)","Cadeira Extensora","Sentar e levantar do banco","Leg Press 45°","Cadeira Flexora","Cadeira Abdutora tronco inclinado","Panturrilha no Leg Press Horizontal"],
+      D:["Abdominal Supra no Solo","Puxada com Triângulo","Remada Alta na Polia com Triângulo","Remada Baixa com Triângulo","Elevação Lateral Inclinado","Desenvolvimento com Halter","Crucifixo inverso na máquina"]};
+    const c = JSON.parse(localStorage.getItem("cargas")||"{}");
+    Object.keys(c).forEach(k=>{ const m=/^([A-D])-(\d+)$/.exec(k); if(!m) return; const n=(ANT[m[1]]||[])[+m[2]]; if(n && c[k] && !c[n]) c[n]=c[k]; });
+    localStorage.setItem("cargas", JSON.stringify(c));
+    localStorage.setItem("cargasV2","1");
+  }catch(e){}
+})();
 const FOTOS = {
   "Dead bug (inseto morto)":"Dead_Bug","Cadeira Flexora":"Seated_Leg_Curl","Agachamento Sumô":"Plie_Dumbbell_Squat",
   "Elevação pélvica máquina":"Barbell_Hip_Thrust","Cadeira Abdutora tronco inclinado":"Thigh_Abductor",
@@ -286,9 +306,14 @@ const FOTOS = {
   "Remada Alta na Polia Alta":"Face_Pull","Cadeira Extensora":"Leg_Extensions","Sentar e levantar do banco":"Sit_Squats",
   "Leg Press 45°":"Leg_Press","Panturrilha no Leg Press Horizontal":"Calf_Press_On_The_Leg_Press_Machine",
   "Elevação Lateral Inclinado":"One-Arm_Incline_Lateral_Raise","Desenvolvimento com Halter":"Dumbbell_Shoulder_Press",
-  "Crucifixo inverso na máquina":"Reverse_Machine_Flyes"
+  "Crucifixo inverso na máquina":"Reverse_Machine_Flyes",
+  "Puxada Aberta na Polia":"Wide-Grip_Lat_Pulldown","Remada Articulada na Máquina":"Leverage_Iso_Row",
+  "Pulldown na Polia com Corda":"Rope_Straight-Arm_Pulldown","Rosca Direta na Polia":"Standing_Biceps_Cable_Curl",
+  "Rosca Martelo na Polia com Corda":"Cable_Hammer_Curls_-_Rope_Attachment","Rosca Scott na Máquina":"Machine_Preacher_Curls",
+  "Tríceps na Polia com Barra":"Triceps_Pushdown","Tríceps na Polia com Corda":"Triceps_Pushdown_-_Rope_Attachment",
+  "Desenvolvimento na Máquina":"Leverage_Shoulder_Press","Tríceps Francês na Polia com Corda":"Cable_Rope_Overhead_Triceps_Extension"
 };
-const VERSAO = "2.1";
+const VERSAO = "2.2";
 const NOMES_DIA = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const DIA_LONGO = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 
@@ -523,7 +548,7 @@ function series(e){
   return res;
 }
 function exHtml(l,i,aberto){
-  const T = TREINOS[l], e = T.ex[i], ok = sessao.ok.includes(i), ck = l+"-"+i;
+  const T = TREINOS[l], e = T.ex[i], ok = sessao.ok.includes(i), ck = e.n;
   const S = series(e), c = Math.min(sessao.series[i]||0, S.length), faltam = S.length - c;
   return `<div class="ex ${ok?"ok":""} ${aberto?"aberto":""}" id="ex${i}">
       <div class="ex-top" onclick="abrir(${i})">
