@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.health.READ_DISTANCE" />
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <package android:name="br.com.minhaagendaleve" />
     </queries>
     <application android:label="Meu Treino" android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="true">
@@ -36,6 +37,8 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
+        <!-- Leitura do plano pela Minha Agenda Leve; o provider confere a assinatura de quem chama -->
+        <provider android:name=".AgendaProvider" android:authorities="br.com.meutreino.agenda" android:exported="true" />
         <receiver android:name=".Descanso" android:exported="false" />
         <receiver android:name=".Lembretes" android:exported="false">
             <intent-filter>

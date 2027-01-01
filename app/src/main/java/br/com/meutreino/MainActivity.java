@@ -112,6 +112,9 @@ public class MainActivity extends ComponentActivity {
     /** Ponte usada pelo index.html para agendar o aviso de fim do descanso. */
     class Ponte {
         @JavascriptInterface
+        public void publicarAgenda(String json) { AgendaProvider.publicar(MainActivity.this, json); }
+
+        @JavascriptInterface
         public void agendarDescanso(int segundos, String texto) {
             Descanso.agendar(MainActivity.this, segundos, texto);
         }

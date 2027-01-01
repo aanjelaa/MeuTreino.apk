@@ -288,13 +288,21 @@ const FOTOS = {
   "Elevação Lateral Inclinado":"One-Arm_Incline_Lateral_Raise","Desenvolvimento com Halter":"Dumbbell_Shoulder_Press",
   "Crucifixo inverso na máquina":"Reverse_Machine_Flyes"
 };
-const VERSAO = "2.0";
+const VERSAO = "2.1";
 const NOMES_DIA = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const DIA_LONGO = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 
 // ---------- ARMAZENAMENTO ----------
 function ler(k,p){try{const v=localStorage.getItem(k);return v?JSON.parse(v):p}catch(e){return p}}
-function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} if(["plano","escolhas","feitos","corridas"].includes(k)) setTimeout(publicarAgenda,0)}
+// Mostra o plano e os dias treinados na Minha Agenda Leve (só leitura)
+function publicarAgenda(){
+  try{
+    if(!window.Android||!Android.publicarAgenda) return;
+    const treinos = {}; Object.keys(TREINOS).forEach(l=>treinos[l]=TREINOS[l].foco);
+    Android.publicarAgenda(JSON.stringify({v:1, treinos, plano:PLANO, escolhas, feitos, corridas:[...new Set(ler("corridas",[]).map(c=>c.d))]}));
+  }catch(e){}
+}
 function apagar(k){try{localStorage.removeItem(k)}catch(e){}}
 
 // ---------- DADOS TRAZIDOS DA VERSÃO ANTERIOR ----------
@@ -1231,6 +1239,7 @@ function avisoFase(tipo){
   bip();
 }
 window.abrirTela = function(t){
+  if(/^treino[a-d]$/.test(t)) return ir("treino", t.slice(-1).toUpperCase(), true);
   if(t !== "desafio5k") return;
   const st = ler("int5k", null);
   if(st) ir('int5k', st.id); else ir('desafio5k');
@@ -1391,7 +1400,8 @@ function telaHistorico(){
   </div>`;
 }
 
-if(location.hash==="#desafio5k") window.abrirTela("desafio5k"); else ir("semana");
+if(location.hash==="#desafio5k") window.abrirTela("desafio5k"); else { ir("semana"); window.abrirTela(location.hash.slice(1)); }
+publicarAgenda();
 rodarTimer();
 agendar5k();
 setTimeout(()=>importarHC(true), 800);
