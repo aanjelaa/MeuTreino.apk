@@ -9,8 +9,8 @@ android {
         applicationId "br.com.meutreino"
         minSdk 26
         targetSdk 34
-        versionCode 12
-        versionName "2.2"
+        versionCode 13
+        versionName "2.3"
     }
     // Chave fixa: assim as atualizações instalam por cima sem apagar os dados.
     signingConfigs {

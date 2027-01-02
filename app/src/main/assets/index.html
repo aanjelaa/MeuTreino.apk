@@ -134,6 +134,9 @@ textarea.bkp{width:100%;min-height:90px;border:1px solid var(--linha);border-rad
 .bolinha.on{background:var(--verde);color:#fff}
 .bolinhas.b7{grid-template-columns:repeat(7,1fr);gap:6px}
 .bolinhas.b7 .bolinha{font-size:13px}
+.semdet summary{list-style:none;cursor:pointer}
+.semdet summary::-webkit-details-marker{display:none}
+.semdet summary::after{content:" ▾";color:var(--sub)}
 .bolinha.teste{border:2px dashed #E58A17;color:#B5650B}
 .bolinha.teste.on{border-style:solid;background:#E58A17;color:#fff}
 .barra5k{display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden;margin:8px 0 2px;position:relative}
@@ -313,7 +316,7 @@ const FOTOS = {
   "Tríceps na Polia com Barra":"Triceps_Pushdown","Tríceps na Polia com Corda":"Triceps_Pushdown_-_Rope_Attachment",
   "Desenvolvimento na Máquina":"Leverage_Shoulder_Press","Tríceps Francês na Polia com Corda":"Cable_Rope_Overhead_Triceps_Extension"
 };
-const VERSAO = "2.2";
+const VERSAO = "2.3";
 const NOMES_DIA = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const DIA_LONGO = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 
@@ -913,25 +916,63 @@ function graficoCorrida(){
     <path d="${linha}" fill="none" stroke="#1E4FA3" stroke-width="2.5" stroke-linejoin="round"/>${marcas}</svg>`;
 }
 
-// ---------- CORRIDA – DESAFIO 5 KM (12 a 29/11/2026, meta 5 km em 40 min) ----------
+// ---------- CORRIDA – PLANO 5 KM (jan–fev/2027, meta 5 km em menos de 35 min, 5 dias por semana) ----------
 const D5 = {
-  meta: 40*60, data: "2026-11-29",
+  meta: 35*60, data: "2027-02-28", inicio: "2027-01-04",
+  titulo: "Corrida – Plano 5 km", sub: "Meta: 5 km em menos de 35 min · domingo, 28/02",
   treinos: [
-    {id:1, sem:1, ini:"2026-11-12", fim:"2026-11-15", padrao:"2026-11-13", tipo:"int", min:30, trote:1, cam:2},
-    {id:2, sem:1, ini:"2026-11-12", fim:"2026-11-15", padrao:"2026-11-15", tipo:"int", min:30, trote:1, cam:2},
-    {id:3, sem:2, ini:"2026-11-16", fim:"2026-11-22", padrao:"2026-11-17", tipo:"int", min:35, trote:2, cam:1},
-    {id:4, sem:2, ini:"2026-11-16", fim:"2026-11-22", padrao:"2026-11-19", tipo:"int", min:35, trote:2, cam:1},
-    {id:5, sem:2, ini:"2026-11-21", fim:"2026-11-22", padrao:"2026-11-22", tipo:"teste"},
-    {id:6, sem:3, ini:"2026-11-23", fim:"2026-11-25", padrao:"2026-11-23", tipo:"int", min:30, trote:3, cam:1},
-    {id:7, sem:3, ini:"2026-11-23", fim:"2026-11-25", padrao:"2026-11-25", tipo:"int", min:30, trote:3, cam:1}
+    {id:1, sem:1, ini:"2027-01-04", fim:"2027-01-10", padrao:"2027-01-04", tipo:"int", min:30, trote:4, cam:1},
+    {id:2, sem:1, ini:"2027-01-04", fim:"2027-01-10", padrao:"2027-01-05", tipo:"int", min:30, trote:4, cam:1},
+    {id:3, sem:1, ini:"2027-01-04", fim:"2027-01-10", padrao:"2027-01-07", tipo:"int", min:30, trote:5, cam:1},
+    {id:4, sem:1, ini:"2027-01-04", fim:"2027-01-10", padrao:"2027-01-08", tipo:"int", min:30, trote:4, cam:1},
+    {id:5, sem:1, ini:"2027-01-04", fim:"2027-01-10", padrao:"2027-01-09", tipo:"teste"},
+    {id:6, sem:2, ini:"2027-01-11", fim:"2027-01-17", padrao:"2027-01-11", tipo:"int", min:30, trote:5, cam:1},
+    {id:7, sem:2, ini:"2027-01-11", fim:"2027-01-17", padrao:"2027-01-12", tipo:"int", min:30, trote:6, cam:1},
+    {id:8, sem:2, ini:"2027-01-11", fim:"2027-01-17", padrao:"2027-01-14", tipo:"int", min:35, trote:6, cam:1},
+    {id:9, sem:2, ini:"2027-01-11", fim:"2027-01-17", padrao:"2027-01-15", tipo:"int", min:30, trote:5, cam:1},
+    {id:10, sem:2, ini:"2027-01-11", fim:"2027-01-17", padrao:"2027-01-16", tipo:"int", min:40, trote:8, cam:2},
+    {id:11, sem:3, ini:"2027-01-18", fim:"2027-01-24", padrao:"2027-01-18", tipo:"int", min:33, trote:10, cam:1},
+    {id:12, sem:3, ini:"2027-01-18", fim:"2027-01-24", padrao:"2027-01-19", tipo:"int", min:30, trote:8, cam:1},
+    {id:13, sem:3, ini:"2027-01-18", fim:"2027-01-24", padrao:"2027-01-21", tipo:"int", min:33, trote:10, cam:1},
+    {id:14, sem:3, ini:"2027-01-18", fim:"2027-01-24", padrao:"2027-01-22", tipo:"int", min:30, trote:8, cam:1},
+    {id:15, sem:3, ini:"2027-01-18", fim:"2027-01-24", padrao:"2027-01-23", tipo:"int", min:44, trote:10, cam:1},
+    {id:16, sem:4, ini:"2027-01-25", fim:"2027-01-31", padrao:"2027-01-25", tipo:"cont", min:20, trote:20, cam:0},
+    {id:17, sem:4, ini:"2027-01-25", fim:"2027-01-31", padrao:"2027-01-26", tipo:"int", min:30, trote:8, cam:1},
+    {id:18, sem:4, ini:"2027-01-25", fim:"2027-01-31", padrao:"2027-01-28", tipo:"cont", min:20, trote:20, cam:0},
+    {id:19, sem:4, ini:"2027-01-25", fim:"2027-01-31", padrao:"2027-01-29", tipo:"int", min:30, trote:5, cam:1},
+    {id:20, sem:4, ini:"2027-01-25", fim:"2027-01-31", padrao:"2027-01-30", tipo:"teste"},
+    {id:21, sem:5, ini:"2027-02-01", fim:"2027-02-07", padrao:"2027-02-01", tipo:"cont", min:25, trote:25, cam:0},
+    {id:22, sem:5, ini:"2027-02-01", fim:"2027-02-07", padrao:"2027-02-02", tipo:"int", min:39, trote:12, cam:1},
+    {id:23, sem:5, ini:"2027-02-01", fim:"2027-02-07", padrao:"2027-02-04", tipo:"cont", min:25, trote:25, cam:0},
+    {id:24, sem:5, ini:"2027-02-01", fim:"2027-02-07", padrao:"2027-02-05", tipo:"int", min:30, trote:9, cam:1},
+    {id:25, sem:5, ini:"2027-02-01", fim:"2027-02-07", padrao:"2027-02-06", tipo:"cont", min:30, trote:30, cam:0},
+    {id:26, sem:6, ini:"2027-02-08", fim:"2027-02-14", padrao:"2027-02-08", tipo:"cont", min:30, trote:30, cam:0},
+    {id:27, sem:6, ini:"2027-02-08", fim:"2027-02-14", padrao:"2027-02-09", tipo:"cont", min:25, trote:25, cam:0},
+    {id:28, sem:6, ini:"2027-02-08", fim:"2027-02-14", padrao:"2027-02-11", tipo:"cont", min:30, trote:30, cam:0},
+    {id:29, sem:6, ini:"2027-02-08", fim:"2027-02-14", padrao:"2027-02-12", tipo:"cont", min:25, trote:25, cam:0},
+    {id:30, sem:6, ini:"2027-02-08", fim:"2027-02-14", padrao:"2027-02-13", tipo:"cont", min:35, trote:35, cam:0},
+    {id:31, sem:7, ini:"2027-02-15", fim:"2027-02-21", padrao:"2027-02-15", tipo:"cont", min:30, trote:30, cam:0},
+    {id:32, sem:7, ini:"2027-02-15", fim:"2027-02-21", padrao:"2027-02-16", tipo:"cont", min:30, trote:30, cam:0},
+    {id:33, sem:7, ini:"2027-02-15", fim:"2027-02-21", padrao:"2027-02-18", tipo:"cont", min:35, trote:35, cam:0},
+    {id:34, sem:7, ini:"2027-02-15", fim:"2027-02-21", padrao:"2027-02-19", tipo:"cont", min:25, trote:25, cam:0},
+    {id:35, sem:7, ini:"2027-02-15", fim:"2027-02-21", padrao:"2027-02-20", tipo:"teste"},
+    {id:36, sem:8, ini:"2027-02-22", fim:"2027-02-25", padrao:"2027-02-22", tipo:"cont", min:25, trote:25, cam:0},
+    {id:37, sem:8, ini:"2027-02-22", fim:"2027-02-25", padrao:"2027-02-23", tipo:"cont", min:20, trote:20, cam:0},
+    {id:38, sem:8, ini:"2027-02-22", fim:"2027-02-25", padrao:"2027-02-24", tipo:"cont", min:20, trote:20, cam:0},
+    {id:39, sem:8, ini:"2027-02-22", fim:"2027-02-25", padrao:"2027-02-25", tipo:"cont", min:15, trote:15, cam:0}
   ],
-  semanas: {1:"Semana 1 · 12 a 15/11", 2:"Semana 2 · 16 a 22/11", 3:"Semana 3 · 23 a 28/11"},
-  caminhada: ["2026-11-26","2026-11-27","2026-11-28"]
+  semanas: {1:"Semana 1 · 04/01 a 10/01", 2:"Semana 2 · 11/01 a 17/01", 3:"Semana 3 · 18/01 a 24/01", 4:"Semana 4 · 25/01 a 31/01 · recuperação", 5:"Semana 5 · 01/02 a 07/02", 6:"Semana 6 · 08/02 a 14/02", 7:"Semana 7 · 15/02 a 21/02", 8:"Semana 8 · 22/02 a 25/02 · leve antes do desafio"},
+  caminhada: ["2027-02-26","2027-02-27"]
 };
-const ID_DESAFIO = 8;
-const DESAFIO_T = {id:ID_DESAFIO, tipo:"desafio", ini:"2026-11-29", fim:"2026-11-29", padrao:"2026-11-29"};
-let reg5k = ler("reg5k", {});        // {1:{d:"2026-11-13", km:3.1, s:1800, obs:"", hc:"id"}}
-let datas5k = ler("datas5k", {});    // dia escolhido de cada treino: {1:"2026-11-14"}
+const TOTAL5K = D5.treinos.length;
+const SEMANAS5K = Object.keys(D5.semanas).map(Number);
+const fmtD = k => fmt(new Date(k+"T12:00:00"));
+const metaTxt = () => mmss(D5.meta);                 // "35:00"
+const ritmoMetaTxt = () => mmss(D5.meta/5);          // "7:00"
+const ID_DESAFIO = 99;
+const DESAFIO_T = {id:ID_DESAFIO, tipo:"desafio", ini:D5.data, fim:D5.data, padrao:D5.data};
+let reg5k = ler("reg5k2", {});        // {1:{d:"2026-11-13", km:3.1, s:1800, obs:"", hc:"id"}}
+let datas5k = ler("datas5k2", {});    // dia escolhido de cada treino: {1:"2026-11-14"}
 let cfg5k = ler("cfg5k", {on:true, hora:"07:00"});
 let pre5k = null;                    // tempo vindo do cronômetro para preencher o registro
 const d12 = k => new Date(k+"T12:00:00");
@@ -939,17 +980,19 @@ const dmes = k => NOMES_DIA[d12(k).getDay()]+" "+fmt(d12(k));
 const t5k = id => id==ID_DESAFIO ? DESAFIO_T : D5.treinos.find(t=>t.id==id);
 const dia5k = t => datas5k[t.id] || t.padrao;
 const nome5k = t => t.tipo==="teste" ? "Teste de 5 km" : t.tipo==="desafio" ? "Desafio 5 km" : "Treino "+t.id;
-const descr5k = t => t.tipo==="teste" ? "5 km completos — anote o tempo" : t.tipo==="desafio" ? "5 km — leve nos 3 primeiros km, acelere só nos 2 últimos" : `${t.min} min — ${t.trote} min trote / ${t.cam} min caminhada`;
+const descr5k = t => t.tipo==="teste" ? "5 km completos — anote o tempo" : t.tipo==="desafio" ? "5 km — leve nos 3 primeiros km, acelere só nos 2 últimos" : t.tipo==="cont" ? `${t.min} min correndo sem parar, num ritmo em que dá para conversar` : `${t.min} min — ${t.trote} min trote / ${t.cam} min caminhada`;
 const durTxt = s => s%60 ? mmss(s) : (s/60)+" min";
 function segmentos(t){
   const segs=[]; let rest=t.min*60, trote=true;
+  if(!t.cam) return [{tipo:"trote", dur:rest}];
   while(rest>0){ const dur=Math.min(rest,(trote?t.trote:t.cam)*60); segs.push({tipo:trote?"trote":"caminhada", dur}); rest-=dur; trote=!trote; }
   return segs;
 }
 const feitos5k = () => D5.treinos.filter(t=>reg5k[t.id]).length;
 const diasPara29 = () => Math.round((d12(D5.data)-hojeD())/864e5);
+const temCrono = t => t.tipo==="int" || t.tipo==="cont";
 function barra5k(t){
-  if(t.tipo!=="int") return "";
+  if(!temCrono(t)) return "";
   return `<div class="barra5k">${segmentos(t).map(s=>`<i class="${s.tipo==="trote"?"tr":"cm"}" style="flex:${s.dur}"></i>`).join("")}</div>`;
 }
 const legenda5k = `<div class="leg5k"><span><i class="tr"></i>trote</span><span><i class="cm"></i>caminhada</span></div>`;
@@ -963,9 +1006,9 @@ function agendar5k(){
     const em = k => { const d=new Date(k+"T00:00:00"); d.setHours(h||0, m||0, 0, 0); return d.getTime(); };
     D5.treinos.forEach(t=>{ if(!reg5k[t.id]) L.push(t.tipo==="teste"
       ? {quando:em(dia5k(t)), titulo:"🏁 Hoje: teste de 5 km!", texto:"Hoje: 5 km completos, no seu ritmo. Anote o tempo no app!"}
-      : {quando:em(dia5k(t)), titulo:`🏃‍♀️ Corrida hoje · Treino ${t.id} de 7`, texto:`Hoje: ${t.min} min — ${t.trote} min trote / ${t.cam} min caminhada. Abra o app para usar o cronômetro de intervalos.`}) });
+      : {quando:em(dia5k(t)), titulo:`🏃‍♀️ Corrida hoje · Treino ${t.id} de ${TOTAL5K}`, texto:`Hoje: ${descr5k(t)}. Abra o app para usar o cronômetro.`}) });
     D5.caminhada.forEach(k=>L.push({quando:em(k), titulo:"🚶‍♀️ Hoje: só caminhada leve", texto:"Descanso ativo antes do desafio. Nada de correr hoje!"}));
-    if(!reg5k[ID_DESAFIO]) L.push({quando:em(D5.data), titulo:"🏁 HOJE É O DESAFIO DOS 5 KM!", texto:"Comece leve nos 3 primeiros km e acelere só nos 2 últimos. Meta: 40 minutos. Você consegue! 💪"});
+    if(!reg5k[ID_DESAFIO]) L.push({quando:em(D5.data), titulo:"🏁 HOJE É O DESAFIO DOS 5 KM!", texto:`Comece leve nos 3 primeiros km e acelere só nos 2 últimos. Meta: menos de ${metaTxt()}. Você consegue! 💪`});
   }
   L.sort((a,b)=>a.quando-b.quando);
   try{ Android.agendarLembretes(JSON.stringify(L)) }catch(e){}
@@ -979,7 +1022,7 @@ function salvarCfg5k(){
 // ----- liga corridas do Polar (Health Connect) aos treinos do plano -----
 function vincular5k(){
   const usados = new Set(Object.values(reg5k).map(r=>r.hc).filter(Boolean)); let n=0;
-  corridas.filter(c=>c.hc && !usados.has(c.hc) && c.d>="2026-11-12" && c.d<=D5.data).forEach(c=>{
+  corridas.filter(c=>c.hc && !usados.has(c.hc) && c.d>=D5.inicio && c.d<=D5.data).forEach(c=>{
     let t = null;
     if(c.d===D5.data){ if(!reg5k[ID_DESAFIO]) t = DESAFIO_T; }
     else {
@@ -989,79 +1032,81 @@ function vincular5k(){
     }
     if(t){ reg5k[t.id] = {d:c.d, km:c.km, s:c.s, obs:"", hc:c.hc}; usados.add(c.hc); n++; }
   });
-  if(n){ gravar("reg5k", reg5k); agendar5k(); }
+  if(n){ gravar("reg5k2", reg5k); agendar5k(); }
   return n;
 }
 
 // ----- tela principal da seção -----
 function telaDesafio5k(){
-  cab("Corrida – Desafio 5 km", "Meta: 5 km em 40 min · domingo, 29/11");
+  cab(D5.titulo, D5.sub);
   const n = feitos5k(), faltam = diasPara29(), hoje = iso(hojeD());
   const pend = D5.treinos.filter(t=>!reg5k[t.id]).sort((a,b)=>dia5k(a)<dia5k(b)?-1:dia5k(a)>dia5k(b)?1:a.id-b.id);
   const hojeT = pend.find(t=>dia5k(t)===hoje), prox = hojeT || pend.find(t=>dia5k(t)>=hoje) || pend[0];
   const st = ler("int5k", null), rodando = st && !st.fim;
 
-  const chip = faltam>1 ? `Faltam <b>${faltam} dias</b> para 29/11` : faltam===1 ? `<b>Amanhã</b> é o desafio!` : faltam===0 ? `<b>Hoje é o desafio!</b> 🏁` : `Desafio encerrado`;
-  const bolas = D5.treinos.map(t=>`<div class="bolinha ${reg5k[t.id]?"on":""} ${t.tipo==="teste"?"teste":""}">${reg5k[t.id]?"✓":t.tipo==="teste"?"5k":t.id}</div>`).join("");
+  const chip = hoje < D5.inicio ? `Começa em <b>${fmtD(D5.inicio)}</b>` : faltam>1 ? `Faltam <b>${faltam} dias</b> para ${fmtD(D5.data)}` : faltam===1 ? `<b>Amanhã</b> é o desafio!` : faltam===0 ? `<b>Hoje é o desafio!</b> 🏁` : `Desafio encerrado`;
+  const bolas = D5.treinos.map(t=>`<div class="bolinha ${reg5k[t.id]?"on":""} ${t.tipo==="teste"?"teste":""}" style="font-size:11px">${reg5k[t.id]?"✓":t.tipo==="teste"?"5k":t.id}</div>`).join("");
 
   let hojeCard = "";
   if(faltam===0){
     const r = reg5k[ID_DESAFIO];
     hojeCard = `<div class="card dia29"><h2>🏁 Hoje é o desafio!</h2>
-      <p>5 km com meta de <b>40 minutos</b> (8:00 por km).</p>
+      <p>5 km com meta de <b>menos de ${metaTxt()}</b> (${ritmoMetaTxt()} por km).</p>
       <div class="passos"><div class="passo"><b>km 1–3</b>Leve, segurando o ritmo</div><div class="passo" style="background:#FDF1E2"><b>km 4–5</b>Agora sim, acelere!</div></div>
       ${r?`<button class="btn verde" onclick="ir('reg5k',${ID_DESAFIO},true)">✓ ${r.s?mmss(r.s):"Feito"} — ver registro</button>`:`<button class="btn verde" onclick="ir('reg5k',${ID_DESAFIO},true)">Registrar meu tempo</button>`}</div>`;
   } else if(faltam<0){
     hojeCard = "";
   } else if(D5.caminhada.includes(hoje) && !hojeT){
-    hojeCard = `<div class="card"><h2>🚶‍♀️ Hoje: só caminhada leve</h2><p class="legenda">De 26 a 28/11 nada de correr: o corpo descansa para chegar inteiro no domingo.</p></div>`;
+    hojeCard = `<div class="card"><h2>🚶‍♀️ Hoje: só caminhada leve</h2><p class="legenda">Nos dias antes do desafio nada de correr: o corpo descansa para chegar inteiro.</p></div>`;
   } else if(prox){
     hojeCard = `<div class="card"><h2>${hojeT?"Hoje":"Próximo treino"} · ${nome5k(prox)}</h2>
       <p class="legenda" style="margin:-4px 0 8px">${hojeT?"":dmes(dia5k(prox))+" · "}${descr5k(prox)}</p>
       ${barra5k(prox)}${prox.tipo==="int"?legenda5k:""}
-      ${prox.tipo==="int"?`<button class="btn" onclick="iniciarInt(${prox.id})">▶ Iniciar cronômetro de intervalos</button>`:`<p class="legenda" style="margin-top:8px">Use o relógio Polar para marcar o tempo e depois registre aqui.</p>`}
+      ${temCrono(prox)?`<button class="btn" onclick="iniciarInt(${prox.id})">▶ Iniciar cronômetro</button>`:`<p class="legenda" style="margin-top:8px">Use o relógio Polar para marcar o tempo e depois registre aqui.</p>`}
       <button class="btn claro" onclick="ir('reg5k',${prox.id},true)">✓ Marcar como feito</button></div>`;
   } else {
-    hojeCard = `<div class="card"><h2>🎉 Os 7 treinos estão feitos!</h2><p class="legenda">Agora é descansar e caminhar leve até o desafio do dia 29.</p></div>`;
+    hojeCard = `<div class="card"><h2>🎉 Os ${TOTAL5K} treinos estão feitos!</h2><p class="legenda">Agora é descansar e caminhar leve até o desafio.</p></div>`;
   }
 
   let plano = "";
-  [1,2,3].forEach(s=>{
-    plano += `<div class="sem5k">${D5.semanas[s]}</div>`;
-    D5.treinos.filter(t=>t.sem===s).forEach(t=>{ plano += linha5k(t, hoje); });
-    if(s===3) plano += `<div class="p5 cam"><div class="num">🚶‍♀️</div><div class="info"><b>26 a 28/11</b><br><small>Só caminhada leve — sem corrida</small></div></div>`;
+  SEMANAS5K.forEach(s=>{
+    const lst = D5.treinos.filter(t=>t.sem===s), terminou = lst.every(t=>reg5k[t.id]) && lst.length;
+    plano += `<details class="semdet" ${terminou?"":(lst.some(t=>dia5k(t)>=hoje)&&!plano.includes('data-aberta')?'open data-aberta':"")}><summary class="sem5k">${D5.semanas[s]}${terminou?" ✓":""}</summary>`;
+    lst.forEach(t=>{ plano += linha5k(t, hoje); });
+    if(s===SEMANAS5K[SEMANAS5K.length-1]) plano += `<div class="p5 cam"><div class="num">🚶‍♀️</div><div class="info"><b>${D5.caminhada.map(fmtD).join(" e ")}</b><br><small>Só caminhada leve — sem corrida</small></div></div>`;
+    plano += `</details>`;
   });
-  plano += `<div class="sem5k">Domingo · 29/11</div>${linha5k(DESAFIO_T, hoje)}`;
+  plano += `<div class="sem5k">${NOMES_DIA[d12(D5.data).getDay()]} · ${fmtD(D5.data)}</div>${linha5k(DESAFIO_T, hoje)}`;
 
   const temReg = Object.keys(reg5k).some(k=>reg5k[k].km && reg5k[k].s);
   const naoApp = !(window.Android && Android.agendarLembretes);
   document.getElementById("tela").innerHTML = `
   ${rodando?`<div class="lembrete" style="background:#FDF1E2" onclick="ir('int5k',${st.id},true)">⏱ <b>Cronômetro rodando</b> · ${nome5k(t5k(st.id))}. Toque para voltar.</div>`:""}
   <div class="card meta-run">
-    <div class="grande">${n} <span style="font-size:22px;color:var(--sub)">de 7</span></div>
+    <div class="grande">${n} <span style="font-size:22px;color:var(--sub)">de ${TOTAL5K}</span></div>
     <div class="alvo">treinos feitos</div>
-    <div class="bolinhas b7" style="margin-top:12px">${bolas}</div>
+    <div class="bolinhas b7" style="margin-top:12px;grid-template-columns:repeat(9,1fr)">${bolas}</div>
     <span class="selo" style="background:#EAF1FD;color:var(--azul)">${chip}</span>
   </div>
   ${hojeCard}
-  <div class="card"><h2>📋 Plano até o desafio</h2>${plano}</div>
-  ${temReg?`<div class="card grafico"><h2>📈 Evolução</h2><p class="legenda" style="margin:-4px 0 8px">Ritmo de cada treino (min/km). ⭐ = teste e desafio. Linha verde = ritmo da meta (8:00/km).</p>${grafico5k()}</div>`:""}
+  <div class="card"><h2>📋 Plano até o desafio</h2><p class="legenda" style="margin:-4px 0 8px">5 dias por semana: seg, ter, qui, sex e sáb (dá para trocar o dia dentro da semana). Quarta e domingo são descanso.</p>${plano}</div>
+  ${temReg?`<div class="card grafico"><h2>📈 Evolução</h2><p class="legenda" style="margin:-4px 0 8px">Ritmo de cada treino (min/km). ⭐ = teste e desafio. Linha verde = ritmo da meta (${ritmoMetaTxt()}/km).</p>${grafico5k()}</div>`:""}
   ${temHC()?`<div class="card"><h2>⌚ Polar</h2><p class="legenda" style="margin:-4px 0 0">As corridas do relógio entram sozinhas no treino do dia quando você abre o app.${ler("hcUltima","")?" Última busca: "+ler("hcUltima",""):""}</p>
     <button class="btn claro" id="btnHC" onclick="importarHC(false)">⌚ Buscar corridas do Polar agora</button></div>`:""}
   <div class="card"><h2>🔔 Lembretes</h2>
     <div class="l5"><div style="flex:1"><b>Avisar nos dias de treino</b><br><small id="l5txt" style="color:var(--sub)">${cfg5k.on?`Ligados · aviso às ${cfg5k.hora} nos dias de treino`:"Desligados"}</small></div>
       <label class="sw"><input type="checkbox" id="l5on" ${cfg5k.on?"checked":""} onchange="salvarCfg5k()"><span></span></label></div>
     <div class="l5" style="margin-top:10px"><div style="flex:1">Horário do aviso</div><input type="time" id="l5hora" value="${cfg5k.hora}" onchange="salvarCfg5k()"></div>
-    <p class="legenda" style="margin-top:8px">O aviso mostra o treino do dia (ex.: "Hoje: 30 min — 1 min trote / 2 min caminhada"). Em 29/11 vem o lembrete especial do desafio.${naoApp?" <b>Funciona no app do celular.</b>":""}</p>
+    <p class="legenda" style="margin-top:8px">O aviso mostra o treino do dia (ex.: "Hoje: 30 min — 4 min trote / 1 min caminhada"). No dia do desafio vem um lembrete especial.${naoApp?" <b>Funciona no app do celular.</b>":""}</p>
   </div>`;
 }
 function linha5k(t, hoje){
   const r = reg5k[t.id], d = dia5k(t), ehHoje = d===hoje && !r;
   const res = r ? `<div class="res5k">✓ ${dmes(r.d)}${r.km?` · ${kmf(r.km)} km`:""}${r.s?` · ${mmss(r.s)}`:""}${r.km&&r.s?` · ${mmss(r.s/r.km)}/km`:""}${r.hc?" · ⌚":""}</div>` : "";
   return `<div class="p5 ${r?"ok":""} ${ehHoje?"hoje":""} ${t.tipo!=="int"?"destaque":""}" onclick="ir('reg5k',${t.id},true)">
-    <div class="num">${r?"✓":t.tipo==="int"?t.id:t.tipo==="teste"?"5k":"🏁"}</div>
+    <div class="num">${r?"✓":temCrono(t)?t.id:t.tipo==="teste"?"5k":"🏁"}</div>
     <div class="info"><b>${nome5k(t)}</b> <small>· ${ehHoje?"<b style='color:var(--azul)'>hoje</b>":dmes(r?r.d:d)}</small><br><small>${descr5k(t)}</small>${r?res:barra5k(t)}</div>
-    ${t.tipo==="int"&&!r?`<button class="play" onclick="event.stopPropagation();iniciarInt(${t.id})" aria-label="Iniciar cronômetro">▶</button>`:`<div style="color:var(--sub);font-size:22px">›</div>`}
+    ${temCrono(t)&&!r?`<button class="play" onclick="event.stopPropagation();iniciarInt(${t.id})" aria-label="Iniciar cronômetro">▶</button>`:`<div style="color:var(--sub);font-size:22px">›</div>`}
   </div>`;
 }
 function grafico5k(){
@@ -1074,7 +1119,7 @@ function grafico5k(){
   let g = "";
   for(let k=0;k<=3;k++){const r=mn+(mx-mn)*k/3,y=Y(r); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E3E8F1"/><text x="${pl-6}" y="${y+4}" font-size="10" fill="#5B6678" text-anchor="end">${mmss(r)}</text>`;}
   const ym = Y(MR);
-  g += `<line x1="${pl}" x2="${W-pr}" y1="${ym}" y2="${ym}" stroke="#1F9D62" stroke-width="2" stroke-dasharray="5 4"/><text x="${pl+4}" y="${ym+13}" font-size="10" font-weight="700" fill="#1F9D62">meta 8:00</text>`;
+  g += `<line x1="${pl}" x2="${W-pr}" y1="${ym}" y2="${ym}" stroke="#1F9D62" stroke-width="2" stroke-dasharray="5 4"/><text x="${pl+4}" y="${ym+13}" font-size="10" font-weight="700" fill="#1F9D62">meta ${ritmoMetaTxt()}</text>`;
   if(N>1) g += `<path d="${lst.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x.rit).toFixed(1)).join(" ")}" fill="none" stroke="#1E4FA3" stroke-width="2.5" stroke-linejoin="round"/>`;
   lst.forEach((x,i)=>{
     const cx=X(i), cy=Y(x.rit), esp = x.t.tipo!=="int";
@@ -1098,13 +1143,13 @@ function telaReg5k(id){
   ${t.tipo!=="desafio"?`<div class="card"><h2>📅 Dia do treino</h2>
     <div class="l5"><div style="flex:1"><small style="color:var(--sub)">Pode ser entre ${dmes(t.ini)} e ${dmes(t.fim)}. O lembrete muda junto.</small></div>
     <input type="date" value="${dia5k(t)}" min="${t.ini}" max="${t.fim}" onchange="trocarDia5k(${id},this.value)"></div>
-    ${barra5k(t)}${t.tipo==="int"?legenda5k+`<button class="btn" onclick="iniciarInt(${id})">▶ Iniciar cronômetro de intervalos</button>`:""}</div>`:
+    ${barra5k(t)}${temCrono(t)?(t.tipo==="int"?legenda5k:"")+`<button class="btn" onclick="iniciarInt(${id})">▶ Iniciar cronômetro</button>`:""}</div>`:
     `<div class="card dia29"><h2>🏁 Estratégia do desafio</h2><div class="passos"><div class="passo"><b>km 1–3</b>Leve, sem se empolgar</div><div class="passo" style="background:#FDF1E2"><b>km 4–5</b>Acelere só agora</div></div></div>`}
   <div class="card"><h2>${r.d?"✓ Treino feito":"Registrar treino"}</h2>
     <div id="hcSug"></div>
     <div class="run-form">
       <label>Data<input type="date" id="rData" value="${dataPad}" max="${hoje}" onchange="sugHC5k(${id})"></label>
-      <label>Distância (km)<input type="text" id="cKm" inputmode="decimal" placeholder="ex: 3,2" value="${r.km?String(r.km).replace(".",","):t.tipo!=="int"?"5":""}" oninput="ritmo5k()"></label>
+      <label>Distância (km)<input type="text" id="cKm" inputmode="decimal" placeholder="ex: 3,2" value="${r.km?String(r.km).replace(".",","):!temCrono(t)?"5":""}" oninput="ritmo5k()"></label>
       <label class="full">Tempo total
         <div class="tempo"><input type="number" id="cMin" inputmode="numeric" placeholder="min" min="0" value="${sAtual?Math.floor(sAtual/60):""}" oninput="ritmo5k()"><b>:</b><input type="number" id="cSeg" inputmode="numeric" placeholder="seg" min="0" max="59" value="${sAtual?sAtual%60:""}" oninput="ritmo5k()"></div></label>
     </div>
@@ -1120,7 +1165,7 @@ function ritmo5k(){
   const km = lerKm(), s = lerTempo(), el = $("ritmoVivo"); if(!el) return;
   if(!(km>0) || !s){ el.innerHTML = "Distância e tempo são opcionais. Com os dois, o ritmo médio aparece aqui."; return; }
   const r = s/km, ok = r <= D5.meta/5;
-  el.innerHTML = `Ritmo médio: <b style="color:${ok?"var(--verde)":"#B5650B"}">${mmss(r)} por km</b>${km>=4.9?` · ${ok?"dentro":"acima"} da meta de 40 min`:""}`;
+  el.innerHTML = `Ritmo médio: <b style="color:${ok?"var(--verde)":"#B5650B"}">${mmss(r)} por km</b>${km>=4.9?` · ${ok?"dentro":"acima"} da meta de ${metaTxt()}`:""}`;
 }
 function sugHC5k(id){
   const box = $("hcSug"); if(!box) return;
@@ -1144,20 +1189,20 @@ function salvarReg5k(id){
   const antigo = reg5k[id] || {};
   const hc = $("hcSug").dataset.hc || (antigo.hc && antigo.km===Math.round(km*100)/100 ? antigo.hc : undefined);
   reg5k[id] = {d, km: km?Math.round(km*100)/100:0, s, obs: $("rObs").value.trim(), hc};
-  gravar("reg5k", reg5k); pre5k = null; agendar5k();
+  gravar("reg5k2", reg5k); pre5k = null; agendar5k();
   const n = feitos5k(), t = t5k(id);
-  let msg = t.tipo==="desafio" ? (s && km>=4.9 && s<=D5.meta ? "🏆 5 KM EM MENOS DE 40 MINUTOS! DESAFIO CUMPRIDO!" : "🏁 Desafio registrado! Que orgulho 💪")
-          : t.tipo==="teste" ? `Teste de 5 km registrado${s?": "+mmss(s):""}! ${n} de 7 feitos 💪` : `${nome5k(t)} feito! ${n} de 7 💪`;
+  let msg = t.tipo==="desafio" ? (s && km>=4.9 && s<=D5.meta ? `🏆 5 KM EM MENOS DE ${D5.meta/60} MINUTOS! DESAFIO CUMPRIDO!` : "🏁 Desafio registrado! Que orgulho 💪")
+          : t.tipo==="teste" ? `Teste de 5 km registrado${s?": "+mmss(s):""}! ${n} de ${TOTAL5K} feitos 💪` : `${nome5k(t)} feito! ${n} de ${TOTAL5K} 💪`;
   alert(msg); voltar();
 }
 function apagarReg5k(id){
   if(!confirm("Desmarcar este treino? O registro dele será apagado.")) return;
-  delete reg5k[id]; gravar("reg5k", reg5k); agendar5k(); voltar();
+  delete reg5k[id]; gravar("reg5k2", reg5k); agendar5k(); voltar();
 }
 function trocarDia5k(id, v){
   const t = t5k(id); if(!v || v<t.ini || v>t.fim){ alert(`Escolha um dia entre ${dmes(t.ini)} e ${dmes(t.fim)}.`); telaReg5k(id); return; }
   if(v===t.padrao) delete datas5k[id]; else datas5k[id] = v;
-  gravar("datas5k", datas5k); agendar5k();
+  gravar("datas5k2", datas5k); agendar5k();
 }
 
 // ----- cronômetro de intervalos -----
@@ -1279,8 +1324,9 @@ function cardSemana5k(){
   if(f===0) txt = reg5k[ID_DESAFIO] ? "Desafio feito! 🏆" : "<b>Hoje é o desafio dos 5 km!</b> Leve nos 3 primeiros km, acelere nos 2 últimos.";
   else if(t) txt = `<b>Hoje: ${nome5k(t)}</b> — ${descr5k(t)}`;
   else if(D5.caminhada.includes(hoje)) txt = "<b>Hoje: só caminhada leve</b> 🚶‍♀️";
-  else txt = `<b>${feitos5k()} de 7</b> treinos feitos · faltam ${f} dia${f>1?"s":""} para 29/11`;
-  return `<div class="lembrete" style="background:#EAF1FD;color:var(--azul)" onclick="ir('desafio5k')">🏁 <b>Desafio 5 km:</b> ${txt} Toque para abrir.</div>`;
+  else if(hoje < D5.inicio) txt = `plano novo começa em ${fmtD(D5.inicio)} · ${TOTAL5K} treinos até ${fmtD(D5.data)}`;
+  else txt = `<b>${feitos5k()} de ${TOTAL5K}</b> treinos feitos · faltam ${f} dia${f>1?"s":""} para ${fmtD(D5.data)}`;
+  return `<div class="lembrete" style="background:#EAF1FD;color:var(--azul)" onclick="ir('desafio5k')">🏁 <b>Plano 5 km:</b> ${txt} Toque para abrir.</div>`;
 }
 // ---------- TELA: PESO ----------
 let pesos = ler("pesos", []);   // [{d:"2026-11-11", kg:72.4}] em ordem de data
